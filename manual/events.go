@@ -36,7 +36,7 @@ func (events eventHeap) Less(left, right int) bool {
 	); order != 0 {
 		return order == -1
 	}
-	return cmp.Compare(events[left].sequence, events[right].sequence) == -1
+	return cmp.Compare(events[left].sequence, events[right].sequence) == -1 //nolint:nilaway // Pop nils only the slot it cuts off the slice, so every indexed event is non-nil.
 }
 func (events eventHeap) Swap(left, right int) {
 	events[left], events[right] = events[right], events[left]
@@ -114,7 +114,8 @@ func (clock *Clock) nextValidLocked() *scheduledEvent {
 func (clock *Clock) fireLocked(event *scheduledEvent) func() {
 	event.state.event = nil
 	firedAt := clock.wallAt(event.deadline)
-	switch owner := event.owner.(type) {
+	eventOwner := event.owner //nolint:nilaway // the only caller passes an event eventEligible accepted as non-nil.
+	switch owner := eventOwner.(type) {
 	case *Timer:
 		owner.state.active = false
 		clock.active--
