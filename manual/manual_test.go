@@ -456,7 +456,7 @@ func TestWorkLimitResultsAreRelativeToEachAdvanceRequest(t *testing.T) {
 		t.Fatal(err)
 	}
 	parent, err := c.Advance(0)
-	if !errors.Is(err, manual.ErrWorkLimit) {
+	if !errors.Is(err, manual.ErrWorkLimit) || parent == nil {
 		t.Fatalf("parent Advance() error = %v", err)
 	}
 	parentResult, parentErr := parent.Wait(context.Background())
@@ -506,8 +506,8 @@ func TestStoppedObjectsRespectActiveLimitOnReset(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	timerValue, _ := c.NewTimer(time.Hour)
-	tickerValue, _ := c.NewTicker(time.Hour)
+	timerValue := succeeded[clock.Timer](t)(c.NewTimer(time.Hour))
+	tickerValue := succeeded[clock.Ticker](t)(c.NewTicker(time.Hour))
 	callbackValue, err := c.AfterFunc(time.Hour, func() {})
 	if !errors.Is(err, manual.ErrActiveLimit) || callbackValue != nil {
 		t.Fatalf("third active object = (%v, %v), want active limit", callbackValue, err)
@@ -551,9 +551,9 @@ func TestStoppedResetAndCompletionMaintainExactActiveCount(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		timer, _ := c.NewTimer(time.Hour)
-		ticker, _ := c.NewTicker(time.Hour)
-		callback, _ := c.AfterFunc(time.Hour, func() {})
+		timer := succeeded[clock.Timer](t)(c.NewTimer(time.Hour))
+		ticker := succeeded[clock.Ticker](t)(c.NewTicker(time.Hour))
+		callback := succeeded[clock.Callback](t)(c.AfterFunc(time.Hour, func() {}))
 		timer.Stop()
 		ticker.Stop()
 		callback.Stop()
@@ -602,9 +602,9 @@ func TestResetAfterShutdownReturnsClosed(t *testing.T) {
 	t.Parallel()
 
 	c := newClock(t)
-	timerValue, _ := c.NewTimer(time.Hour)
-	tickerValue, _ := c.NewTicker(time.Hour)
-	callbackValue, _ := c.AfterFunc(time.Hour, func() {})
+	timerValue := succeeded[clock.Timer](t)(c.NewTimer(time.Hour))
+	tickerValue := succeeded[clock.Ticker](t)(c.NewTicker(time.Hour))
+	callbackValue := succeeded[clock.Callback](t)(c.AfterFunc(time.Hour, func() {}))
 	if err := c.Shutdown(); err != nil {
 		t.Fatal(err)
 	}
@@ -647,7 +647,7 @@ func TestAdvancementWorkLimitStopsBeforeUnboundedFanout(t *testing.T) {
 	}
 	defer ticker.Stop()
 	waiter, err := c.Advance(2 * time.Nanosecond)
-	if !errors.Is(err, manual.ErrWorkLimit) {
+	if !errors.Is(err, manual.ErrWorkLimit) || waiter == nil {
 		t.Fatalf("Advance() error = %v, want ErrWorkLimit", err)
 	}
 	result, waitErr := waiter.Wait(context.Background())
@@ -675,7 +675,7 @@ func TestWorkLimitDrainsStartedCallbacks(t *testing.T) {
 		t.Fatal(err)
 	}
 	waiter, err := c.Advance(0)
-	if !errors.Is(err, manual.ErrWorkLimit) {
+	if !errors.Is(err, manual.ErrWorkLimit) || waiter == nil {
 		t.Fatalf("Advance() error = %v", err)
 	}
 	if _, waitErr := waiter.Wait(context.Background()); !errors.Is(waitErr, manual.ErrWorkLimit) {
@@ -1045,9 +1045,9 @@ func TestShutdownReleasesOwnedWork(t *testing.T) {
 	t.Parallel()
 
 	c := newClock(t)
-	timer, _ := c.NewTimer(time.Hour)
-	ticker, _ := c.NewTicker(time.Hour)
-	callback, _ := c.AfterFunc(time.Hour, func() {})
+	timer := succeeded[clock.Timer](t)(c.NewTimer(time.Hour))
+	ticker := succeeded[clock.Ticker](t)(c.NewTicker(time.Hour))
+	callback := succeeded[clock.Callback](t)(c.AfterFunc(time.Hour, func() {}))
 	if err := c.Shutdown(); err != nil {
 		t.Fatal(err)
 	}
@@ -1067,9 +1067,9 @@ func TestCloseReleasesOwnedWorkAndShutdownDelegates(t *testing.T) {
 	t.Parallel()
 
 	c := newClock(t)
-	timer, _ := c.NewTimer(time.Hour)
-	ticker, _ := c.NewTicker(time.Hour)
-	callback, _ := c.AfterFunc(time.Hour, func() {})
+	timer := succeeded[clock.Timer](t)(c.NewTimer(time.Hour))
+	ticker := succeeded[clock.Ticker](t)(c.NewTicker(time.Hour))
+	callback := succeeded[clock.Callback](t)(c.AfterFunc(time.Hour, func() {}))
 	if err := c.Close(); err != nil {
 		t.Fatal(err)
 	}
@@ -1179,5 +1179,17 @@ func waitForActive(t *testing.T, c *manual.Clock, want int) {
 	synctest.Wait()
 	if active := c.Snapshot().Active; active != want {
 		t.Fatalf("active objects = %d, want %d", active, want)
+	}
+}
+
+// succeeded fails the test when a constructor returns an error.
+func succeeded[T any](t *testing.T) func(T, error) T {
+	t.Helper()
+	return func(value T, err error) T {
+		t.Helper()
+		if err != nil {
+			t.Fatalf("constructor error = %v", err)
+		}
+		return value
 	}
 }

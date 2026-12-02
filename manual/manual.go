@@ -544,7 +544,7 @@ func (clock *Clock) runAdvancement() error {
 				return ErrWorkLimit
 			}
 			heap.Pop(&clock.events)
-			clock.elapsed = event.deadline
+			clock.elapsed = event.deadline //nolint:nilaway // eventEligible above accepted only a non-nil event.
 			callback := clock.fireLocked(event)
 			clock.work.Triggered++
 			if !hasCallback(callback) {
