@@ -229,7 +229,7 @@ func (clock *observedClock) AfterFunc(duration time.Duration, function func()) (
 		defer func() {
 			if payload := recover(); payload != nil {
 				clock.report(Observation{Kind: KindCallback, Outcome: OutcomePanicked, Requested: duration, Elapsed: elapsed()})
-				panic(payload)
+				panic(payload) //glippy:ignore-line lifecycle/no-process-control -- re-raise the callback's own panic after recording it, so the caller sees the original failure
 			}
 			clock.report(Observation{Kind: KindCallback, Outcome: OutcomeFired, Requested: duration, Elapsed: elapsed()})
 		}()
