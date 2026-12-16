@@ -128,6 +128,13 @@
       "count": 1
     },
     {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "observe.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "87e9b7fba3586952037bf4c8a188ff57dd9f96b21875a683dc8c4af3fd242ca0",
+      "count": 1
+    },
+    {
       "rule_id": "resource-not-closed",
       "path": "observe_test.go",
       "message_key": "resource-not-closed",
