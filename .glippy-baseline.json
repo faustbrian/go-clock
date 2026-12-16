@@ -1,0 +1,159 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "nil-flow",
+      "path": "benchmark_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "6eb5ec80394d4a193922967616440c65e3cb016a1e8e04a4a62f108542905d48",
+      "count": 3
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "benchmark_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "96d6a257f7ab087207b793858de2683bd288e098333d6b5b0288d0215674bea5",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "clocktest/clocktest_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "75edd9de588e69fe374f5d716f5fdb4af96c35033876942f3d40dceff7145a35",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/fuzz_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "6537f5a8e0de7a736a287209709e4c2752777829b434c31f39e02a1c4cff07eb",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/internal_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "031db2ac20493d5ac497c78a751c8bda88b169000a121997b3ec19993e862977",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/internal_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "152ec474e4e5cee4bc2e23c1113be50fed3b6a6aaf8fe3d83a0e9e0d6313bacc",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/internal_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "84b18e4ce27ad6ea06b191e73649142e05b8b4971c2e06e95b1c85ef13b702b1",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/manual_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "3300629af00a4375907ae144b80a202aab592cfc165a908774f24ccba34dbbaa",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/manual_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "4afbe4317933283ac9061664e1d58c452d415da02cc33b9a7c0c2882045bb599",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/manual_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "54ce692ef1389f5e253fc256c39f5b51b752fd73adb9a114d98f276f6ec00dd1",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/manual_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "6b2c493914da0c10a251b0acbd19463bcb437a0e71e151ab3d514bcd2fc4d48e",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/manual_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "6df9d1a7212903bda99d0f0da481bfc152c03512eb46970d168124ab86971fd0",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/manual_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "91faffb52d462b4b91e847b67204f78f2baef59c0bd32673570e7f1952f92884",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/manual_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "a6ed42fa61bc28c9036a78827ed024c190dc22dc898e012c4b282c8d17e72893",
+      "count": 2
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/manual_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "a9893ec9a0df168bcb5ebde2df36a9dc007feb545f241a1418ac0c5ce177fb6e",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/manual_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "b266c6abb5a9040e38234ea9f80737ab19d8c25e1968cbcabd4045d3952e6544",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/manual_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "baa17376b1548fa8197985d9d544a3743a9dd2a469a42c034efa8daff0885079",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "manual/manual_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "e0b5ac6818b0415a3caa7fe69468927a051025278c88ba9f09d0e248eaeba849",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "observe_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "30ef0f5845e2c141c901c1c4b155caa5fa821786e6a1b7097d8d4bcf581a0842",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "observe_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "43076d3f5d74eb02ef0c660d33c0ed5544a260e7fed559caa9a004dca5297b53",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "observe_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "c29d5366aec3cfd7acfa0af24ee31942725d8d81d694f66ebcfdfce6cc5fc053",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "observe_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "e5968acc6910a9d0e676fc3758d09e1a72da5af65e7c230fd27d3f5f612a6cfd",
+      "count": 1
+    }
+  ]
+}
