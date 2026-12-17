@@ -28,8 +28,7 @@ the affected stable decision entries, and complete the Specification Decisions
 section of the pull request template. An unresolved interpretation or stale
 source pin is release-blocking; peer behavior cannot silently select policy.
 
-Mutation is optional developer-local or selected scheduled assurance, not a PR
-prerequisite. Investigate viable survivors and add focused regressions for real
+Mutation testing is optional and developer-local, not a PR prerequisite. Investigate viable survivors and add focused regressions for real
 defects; moving a campaign off PRs does not waive a confirmed correctness or
 security defect. Equivalent/invalid mutants retain reviewed narrow dispositions.
 
