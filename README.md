@@ -182,16 +182,10 @@ Constructors read no environment or filesystem configuration.
 - [API reference](https://pkg.go.dev/github.com/faustbrian/go-clock)
 - [Private vulnerability reporting](SECURITY.md)
 
-Use the versioned
-[Golib ecosystem catalog](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Foundations family guidance](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection)
-to compare this module with related foundations and composition packages.
-
 ## Development
 
-Run `make cohesion` for the repository's design-language contract and
-`make check` for its package gates. See [CONTRIBUTING.md](CONTRIBUTING.md) for
-focused and release verification.
+Run `scripts/check.sh` for the same checks CI runs. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 ## Scope
 

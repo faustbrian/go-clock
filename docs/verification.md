@@ -2,24 +2,12 @@
 
 [Documentation index](README.md)
 
-Install the `golib` release declared by `.golib.yaml`, then run:
-
-```sh
-golib check --all
-```
-
-It covers formatting, module tidiness, vet, unit/state-machine tests, 100.0%
-production statement coverage, race execution, fuzz smoke, leak repetition,
-forbidden-runtime scans, documentation examples, API compatibility, workflow
-validation, Staticcheck, strict golangci-lint, advisory NilAway, govulncheck,
-benchmarks, and mutation testing.
-
-`golib mutation --module .` uses the canonical content-addressed repository
-runner. It requires exact 100% efficacy and mutant coverage, with every viable
-mutant killed. Survivors, timeouts, uncovered mutants, malformed reports,
-missing packages, and unclassified results fail closed. Earlier standalone
-campaigns with accepted survivors or timeouts are historical and are not
-release evidence.
+Run `scripts/check.sh` from the repository root. It runs `go vet`, the tests
+with race detection, the glippy lint in `.glippy.toml`, govulncheck and gosec,
+with tool versions pinned in `tools/go.mod`. CI runs the same script, repeats
+the `./manual` concurrency tests, runs a short fuzz smoke per `./manual` fuzz
+target, scans for secrets with gitleaks and checks pull requests for
+incompatible API changes. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 Race stress uses 32 concurrent lifecycle workers plus a shutdown race spanning
 advance, reset, stop, wait, callback, cancellation, jump, and shutdown. Fuzz
@@ -49,13 +37,12 @@ and cold/contended benchmark baselines.
 | Go standard-library alignment | `TestSystemTimerAndCallbackDifferentialAgainstTime`; system lifecycle and invalid-input tests; `docs/compatibility.md` |
 | Ordering and callback reentrancy | `TestAdvanceFiresEventsByTimestampThenRegistration`; nested waiter association tests; `TestCallbackCanStopAndResetAdditionalClockWork`; callback create/wait tests |
 | Waiter quiescence and recursion limits | `TestInternalNestedWaiterIncludesLaterSameInstantCallback`; request-relative result tests; work-limit fan-out tests |
-| Concurrency, panic, shutdown, and leaks | typed stress and leak operations in `.golib.yaml`; race gate; callback panic tests; internal heap-release tests |
+| Concurrency, panic, shutdown, and leaks | repeated concurrency and leak tests in CI; race detection; callback panic tests; internal heap-release tests |
 | Wall, monotonic, persistence, and synctest | independent jump tests; JSON round-trip test; `clocktest` bubble suites; semantic guide and compatibility matrix |
 | Resource and observation budgets | active/waiter/work-limit tests; tag boundary tests; bounded observation type; security scan |
 | Release and observation transitions | Close/Shutdown release and concurrency tests; observed sleep, ticker, and callback transition tests |
-| Fuzz, mutation, compatibility, and performance | `golib check --module .`; canonical repository evidence; `docs/performance.md` |
-| Release automation and advisory analysis | Pinned shared CI workflow; visible advisory NilAway output |
+| Fuzz, compatibility, and performance | CI fuzz smoke; API compatibility check on pull requests; `docs/performance.md` |
+| Static analysis | glippy lint in `.glippy.toml`, including nil-flow; gosec; govulncheck |
 
 The test names above are stable executable contracts, not line-coverage
-proxies. The release command reruns them with race detection, fuzz seeds,
-mutation operators, leak repetition, and the repository's exact coverage gate.
+proxies.
