@@ -7,9 +7,8 @@
 3. Inspect direct consumers when changing a public or composition contract.
 4. Preserve unrelated work and generated/corpus provenance.
 
-An ordinary fix stays in this repository. It does not require sibling checkouts,
-Tools edits, ecosystem catalog updates or agent-goal ledgers. Change manifests
-only when their owned facts change, not merely because source changed.
+An ordinary fix stays in this repository. It does not require sibling
+checkouts or changes in any other repository.
 
 ## Changes
 
@@ -61,7 +60,7 @@ findings fail. Fix a finding, or suppress it inline with
 findings with:
 
 ```bash
-go tool -modfile=tools/go.mod glippy lint --config=.glippy.toml --generate-baseline=.glippy-baseline.json ./...
+GOWORK=off go tool -modfile=tools/go.mod glippy lint --config=.glippy.toml --generate-baseline=.glippy-baseline.json ./...
 ```
 
 Secret scanning runs gitleaks with `.gitleaks.toml`. Reviewed false positives
@@ -70,6 +69,6 @@ go in `.gitleaksignore` as exact finding fingerprints.
 ## Adding A Module
 
 Follow [repository structure policy](AGENTS.md#repository-structure). New modules
-require an explicit purpose, ownership boundary, dependency review, package
-catalog entry, full quality gates, documentation, changelog, license, security
-policy and compatibility plan.
+require an explicit purpose, ownership boundary, dependency review, full
+quality gates, documentation, changelog, license, security policy and
+compatibility plan.
