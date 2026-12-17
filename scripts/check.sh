@@ -59,7 +59,14 @@ for module in "${modules[@]}"; do
         (cd "$module" && go test ${tags[@]+"${tags[@]}"} ${race[@]+"${race[@]}"} ./...) ;;
       lint)
         echo "== $module: glippy"
-        (cd "$module" && tool glippy lint --config="$root/.glippy.toml" --reporter=text --color=never ./...) ;;
+        # glippy reads contract files relative to the module, so a module's
+        # .glippy-contracts.toml is added to its copy of the config.
+        config="$root/.glippy.toml"
+        if [[ -f "$module/.glippy-contracts.toml" ]]; then
+          config="$work/glippy-${module//\//_}.toml"
+          awk '{ print } /^\[analysis\]$/ { print "contract-files = [\".glippy-contracts.toml\"]" }' "$root/.glippy.toml" >"$config"
+        fi
+        (cd "$module" && tool glippy lint --config="$config" --reporter=text --color=never ./...) ;;
       vuln)
         echo "== $module: govulncheck"
         (cd "$module" && tool govulncheck ./...) ;;
