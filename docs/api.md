@@ -14,8 +14,8 @@ cancellation. A non-positive duration completes immediately after checking the
 context. A closed manual clock returns `ErrClosed` before context or duration
 preconditions.
 
-`MicrosecondPrecision` wraps a `Clock` and rounds `Now` down to a whole microsecond,
-the precision PostgreSQL timestamps store. Compose it where readings are
+`MicrosecondPrecision` wraps a `Clock` and rounds `Now` down to a whole
+microsecond, the precision PostgreSQL timestamps store. Compose it where readings are
 persisted and later compared, because Linux clocks read nanoseconds. Rounding
 drops the monotonic reading, so measure elapsed time with the wrapped clock.
 
