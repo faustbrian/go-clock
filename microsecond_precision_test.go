@@ -53,5 +53,6 @@ func TestMicrosecondPrecisionPanicsOnNilClock(t *testing.T) {
 			t.Fatal("Now() on a nil Clock did not panic")
 		}
 	}()
+	//glippy:ignore nil-flow -- the test asserts the documented panic on a nil Clock
 	clock.MicrosecondPrecision{}.Now()
 }
