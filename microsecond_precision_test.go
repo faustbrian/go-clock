@@ -11,7 +11,7 @@ type nanosecondClock struct{ now time.Time }
 
 func (c nanosecondClock) Now() time.Time { return c.now }
 
-func TestMicrosecondRoundsDownToWholeMicroseconds(t *testing.T) {
+func TestMicrosecondPrecisionRoundsDownToWholeMicroseconds(t *testing.T) {
 	zone := time.FixedZone("offset", 2*60*60)
 	for _, tc := range []struct {
 		name string
@@ -24,7 +24,7 @@ func TestMicrosecondRoundsDownToWholeMicroseconds(t *testing.T) {
 		{"before the Unix epoch", time.Date(1960, 1, 1, 0, 0, 0, 1, time.UTC), time.Date(1960, 1, 1, 0, 0, 0, 0, time.UTC)},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			got := clock.Microsecond{Clock: nanosecondClock{tc.in}}.Now()
+			got := clock.MicrosecondPrecision{Clock: nanosecondClock{tc.in}}.Now()
 			if !got.Equal(tc.want) || got.Nanosecond()%1000 != 0 {
 				t.Fatalf("Now() = %v, want %v", got, tc.want)
 			}
@@ -35,8 +35,8 @@ func TestMicrosecondRoundsDownToWholeMicroseconds(t *testing.T) {
 	}
 }
 
-func TestMicrosecondOverSystemHasNoMonotonicReading(t *testing.T) {
-	now := clock.Microsecond{Clock: clock.System{}}.Now()
+func TestMicrosecondPrecisionOverSystemHasNoMonotonicReading(t *testing.T) {
+	now := clock.MicrosecondPrecision{Clock: clock.System{}}.Now()
 	if now.Nanosecond()%1000 != 0 {
 		t.Fatalf("Now() = %v carries sub-microsecond digits", now)
 	}
@@ -47,11 +47,11 @@ func TestMicrosecondOverSystemHasNoMonotonicReading(t *testing.T) {
 	}
 }
 
-func TestMicrosecondPanicsOnNilClock(t *testing.T) {
+func TestMicrosecondPrecisionPanicsOnNilClock(t *testing.T) {
 	defer func() {
 		if recover() == nil {
 			t.Fatal("Now() on a nil Clock did not panic")
 		}
 	}()
-	clock.Microsecond{}.Now()
+	clock.MicrosecondPrecision{}.Now()
 }

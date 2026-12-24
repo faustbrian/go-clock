@@ -7,7 +7,7 @@ the module follows semantic versioning.
 
 ### Added
 
-- `Microsecond` wraps a `Clock` and rounds `Now` down to a whole microsecond,
+- `MicrosecondPrecision` wraps a `Clock` and rounds `Now` down to a whole microsecond,
   so readings persisted to microsecond-precision storage such as PostgreSQL
   still equal the value the program kept on clocks that read nanoseconds.
 

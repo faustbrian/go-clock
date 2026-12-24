@@ -16,9 +16,9 @@ func ExampleSystem() {
 	// Output: system clock ready
 }
 
-func ExampleMicrosecond() {
+func ExampleMicrosecondPrecision() {
 	reading := manual.NewFixed(time.Date(2026, 1, 2, 3, 4, 5, 123456789, time.UTC))
-	stored := clock.Microsecond{Clock: reading}
+	stored := clock.MicrosecondPrecision{Clock: reading}
 	fmt.Println(stored.Now().Format(time.RFC3339Nano))
 	// Output: 2026-01-02T03:04:05.123456Z
 }
