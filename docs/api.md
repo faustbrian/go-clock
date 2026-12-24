@@ -14,6 +14,11 @@ cancellation. A non-positive duration completes immediately after checking the
 context. A closed manual clock returns `ErrClosed` before context or duration
 preconditions.
 
+`Microsecond` wraps a `Clock` and rounds `Now` down to a whole microsecond,
+the precision PostgreSQL timestamps store. Compose it where readings are
+persisted and later compared, because Linux clocks read nanoseconds. Rounding
+drops the monotonic reading, so measure elapsed time with the wrapped clock.
+
 Factories return owned resources and an error. Callers retain ownership until
 the resource fires or is stopped. A failed factory returns no resource.
 

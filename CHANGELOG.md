@@ -5,6 +5,12 @@ the module follows semantic versioning.
 
 ## Unreleased
 
+### Added
+
+- `Microsecond` wraps a `Clock` and rounds `Now` down to a whole microsecond,
+  so readings persisted to microsecond-precision storage such as PostgreSQL
+  still equal the value the program kept on clocks that read nanoseconds.
+
 ### Changed
 
 - Run CI with this repository's own `scripts/check.sh` and standard tools
