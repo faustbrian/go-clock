@@ -16,6 +16,8 @@ type Microsecond struct {
 	Clock Clock
 }
 
+var _ Clock = Microsecond{}
+
 // Now returns Clock.Now rounded down to a whole microsecond, in the same
 // location. A reading that is already whole microseconds is unchanged.
 func (m Microsecond) Now() time.Time {
